@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLEX International Hub – A Trusted Global Fintech Ecosystem</title>
+<meta name="description" content="FLEX is the trusted global fintech ecosystem connecting investors, fintech companies, and certified talent. An initiative by Global Fintech Institute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============ RESET ============ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #1A1A2E;
+  background: #e0fdc9;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ============ CSS VARIABLES ============ */
+:root {
+  --bg-main: radial-gradient(circle at 0% 0%, #e0fdc9 0%, #ddf7ff 50%, #d0dbff 100%);
+  --bg-hero: radial-gradient(ellipse at 20% 30%, #e0fdc9 0%, #ddf7ff 40%, #d0dbff 80%);
+  --bg-alt: radial-gradient(circle at 80% 50%, #ddf7ff 0%, #d0dbff 40%, #e0fdc9 100%);
+  --bg-card: rgba(255,255,255,0.55);
+  --bg-card-hover: rgba(255,255,255,0.85);
+  --blue: #3B6BF5;
+  --blue-dark: #2851C8;
+  --green: #34C78E;
+  --green-dark: #2AAD7A;
+  --purple: #7C5BF0;
+  --teal: #2DD4BF;
+  --text-dark: #111827;
+  --text-body: #374151;
+  --text-secondary: #6B7280;
+  --text-muted: #9CA3AF;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.06);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.08);
+  --radius: 20px;
+  --radius-sm: 12px;
+}
+
+/* ============ TYPOGRAPHY ============ */
+h1, h2, h3, h4, h5 {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 800;
+  line-height: 1.12;
+  color: var(--text-dark);
+  letter-spacing: -0.02em;
+}
+h1 { font-size: clamp(2.8rem, 6vw, 4.5rem); }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: clamp(1.15rem, 2vw, 1.4rem); }
+h4 { font-size: 1.05rem; font-weight: 700; }
+p { font-size: 1rem; }
+a { color: var(--blue); text-decoration: none; transition: all 0.3s; }
+a:hover { color: var(--blue-dark); }
+
+/* ============ LAYOUT ============ */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+section { padding: 100px 0; position: relative; }
+
+/* ============ GLOBAL BACKGROUND ============ */
+.bg-global {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: var(--bg-main);
+  z-index: -2;
+}
+
+/* ============ DIAGONAL LINES (from deck slide 1 & 10) ============ */
+.diagonal-lines {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -1; pointer-events: none; opacity: 0.08;
+}
+.diagonal-lines line {
+  stroke: #111827;
+  stroke-width: 1.2;
+}
+
+/* ============ 4-POINTED STAR SVG (signature deck motif) ============ */
+.star-4 {
+  display: inline-block;
+}
+.star-4 svg { display: block; }
+
+/* ============ NAV ============ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(224, 253, 201, 0.5);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+  transition: all 0.4s;
+}
+nav.scrolled {
+  background: rgba(255,255,255,0.75);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+}
+nav .container {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+}
+.nav-logo { display: flex; align-items: center; gap: 6px; }
+.nav-logo img { height: 38px; width: auto; }
+.nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+.nav-links a {
+  color: var(--text-body); font-size: 0.88rem; font-weight: 600;
+  transition: color 0.3s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: var(--text-dark);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--text-dark); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: #111827; color: #fff; padding: 10px 26px;
+  border-radius: 100px; font-weight: 700; font-size: 0.88rem;
+  transition: all 0.3s; border: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.nav-cta:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+.mobile-toggle { display: none; background: none; border: none; color: var(--text-dark); font-size: 1.5rem; cursor: pointer; padding: 8px; }
+
+/* ============ HERO ============ */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding-top: 72px;
+  background: var(--bg-hero);
+  overflow: hidden; position: relative;
+}
+.hero-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.hero-content { position: relative; z-index: 2; }
+.hero-year {
+  font-size: 0.9rem; font-weight: 700; color: var(--text-secondary);
+  letter-spacing: 0.1em; margin-bottom: 16px;
+}
+.hero h1 { margin-bottom: 20px; }
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--blue) 0%, var(--teal) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 1.15rem; color: var(--text-body);
+  margin-bottom: 36px; line-height: 1.85; font-weight: 400; max-width: 520px;
+}
+.hero-tagline {
+  font-size: 0.9rem; color: var(--text-secondary); font-weight: 500;
+  margin-bottom: 40px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* Hero visual: product demo screenshot */
+.hero-visual {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-height: 400px;
+}
+.hero-demo {
+  width: 100%; max-width: 580px;
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.12), 0 8px 24px rgba(0,0,0,0.06);
+  transition: transform 0.5s ease;
+  animation: demoFloat 6s ease-in-out infinite;
+}
+.hero-demo:hover { transform: translateY(-8px) scale(1.02); }
+@keyframes demoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+/* Small decorative star behind the demo */
+.hero-star-accent {
+  position: absolute; z-index: -1;
+  top: -30px; right: -30px;
+  width: 120px; height: 120px;
+  opacity: 0.08;
+  animation: starSpin 40s linear infinite;
+}
+@keyframes starSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* Holographic pill (from slide 2) */
+.holo-pill {
+  width: 100px; height: 46px;
+  border-radius: 100px;
+  background: linear-gradient(135deg, #e0fdc9, #ddf7ff, #d0dbff, #f0e6ff, #e0fdc9);
+  background-size: 300% 300%;
+  animation: holoShift 5s ease-in-out infinite;
+  display: inline-block; vertical-align: middle;
+  box-shadow: 0 4px 20px rgba(59,107,245,0.1);
+}
+@keyframes holoShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ============ BUTTONS ============ */
+.btn-primary {
+  background: #111827; color: #fff; padding: 14px 34px;
+  border-radius: 100px; font-weight: 700; font-size: 0.95rem;
+  display: inline-flex; align-items: center; gap: 10px;
+  transition: all 0.3s; border: none; cursor: pointer;
+}
+.btn-primary:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+.btn-secondary {
+  background: rgba(255,255,255,0.6); color: var(--text-dark); padding: 14px 34px;
+  border-radius: 100px; font-weight: 700; font-size: 0.95rem;
+  display: inline-flex; align-items: center; gap: 10px;
+  transition: all 0.3s; border: 1.5px solid rgba(0,0,0,0.08); cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.9); color: var(--text-dark); transform: translateY(-2px); }
+
+/* ============ SECTION HEADERS ============ */
+.section-header { margin-bottom: 64px; }
+.section-header h2 { margin-bottom: 16px; }
+.section-header p { font-size: 1.1rem; color: var(--text-body); max-width: 640px; line-height: 1.8; }
+.section-header.center { text-align: center; }
+.section-header.center p { margin: 0 auto; }
+
+/* ============ STAR DIVIDER (small decorative star between content) ============ */
+.star-divider {
+  display: flex; align-items: center; justify-content: center;
+  padding: 8px 0;
+}
+.star-divider svg { width: 28px; height: 28px; }
+
+/* ============ WHY FLEX SECTION ============ */
+.why-flex { background: transparent; }
+.why-flex .section-header h2 {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  max-width: 700px;
+}
+.why-flex-content {
+  max-width: 680px; margin: 0 auto; text-align: center;
+}
+.why-flex-content p { font-size: 1.1rem; color: var(--text-body); line-height: 1.9; }
+.why-flex-content .lead { font-weight: 700; font-size: 1.15rem; color: var(--text-dark); margin-bottom: 12px; }
+
+/* ============ WHAT IS FLEX (4 Pillars) ============ */
+.what-flex { background: var(--bg-alt); }
+.what-flex-grid {
+  display: grid; grid-template-columns: 320px 1fr; gap: 60px; align-items: start;
+}
+.what-flex-left h2 { margin-bottom: 20px; }
+.what-flex-left p { color: var(--text-body); line-height: 1.85; font-size: 1.05rem; }
+.pillar-list { display: flex; flex-direction: column; gap: 32px; }
+.pillar-item {
+  display: grid; grid-template-columns: 48px 1fr; gap: 20px;
+  align-items: start;
+}
+.pillar-icon {
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+}
+.pillar-item h3 { margin-bottom: 6px; font-weight: 700; }
+.pillar-item p { color: var(--text-body); font-size: 0.95rem; line-height: 1.7; }
+
+/* ============ WHO IT'S FOR (3 audience types) ============ */
+.who-for { background: transparent; }
+.who-for-intro { font-size: 1.1rem; color: var(--text-body); margin-bottom: 56px; max-width: 560px; }
+.audience-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+}
+.audience-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: var(--radius);
+  padding: 40px 32px;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.audience-card:hover {
+  background: var(--bg-card-hover);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+.audience-card .card-icon {
+  width: 32px; height: 32px; margin-bottom: 20px;
+}
+.audience-card h3 { margin-bottom: 14px; }
+.audience-card p { color: var(--text-body); font-size: 0.95rem; line-height: 1.75; }
+.audience-card a { font-size: 0.9rem; font-weight: 700; }
+
+/* Stats bar */
+.stats-bar {
+  padding: 48px 0;
+  border-top: 1px solid rgba(0,0,0,0.04);
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+  text-align: center;
+}
+.stat-item .stat-number {
+  font-size: 2.2rem; font-weight: 800; color: var(--text-dark);
+  line-height: 1.2; margin-bottom: 4px;
+}
+.stat-item .stat-label {
+  font-size: 0.85rem; color: var(--text-secondary); font-weight: 500;
+}
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+}
+
+/* ============ WHY PARTNERS JOIN (numbered benefits from slide 6) ============ */
+.why-join { background: var(--bg-alt); }
+.benefits-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+}
+.benefit-card {
+  padding: 12px 0;
+}
+.benefit-number {
+  font-size: 3.5rem; font-weight: 800; color: var(--text-dark);
+  line-height: 1; margin-bottom: 8px; letter-spacing: -0.03em;
+}
+.benefit-card h3 { margin-bottom: 10px; font-weight: 700; }
+.benefit-card p { color: var(--text-body); font-size: 0.93rem; line-height: 1.75; }
+.benefits-row-2 {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px;
+  margin-top: 32px;
+  max-width: 800px;
+}
+
+/* ============ HOW IT WORKS (3 steps with gradient pills from slide 7) ============ */
+.how-works { background: transparent; }
+.steps-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+  margin-top: 56px;
+}
+.step-card { text-align: left; }
+.step-pill {
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 12px 28px 12px 20px;
+  border-radius: 100px;
+  color: #fff; font-weight: 800; font-size: 1.1rem;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  min-width: 140px;
+}
+.step-pill-1 { background: linear-gradient(135deg, #1a1a2e 0%, #374151 100%); }
+.step-pill-2 { background: linear-gradient(135deg, #1a1a2e 0%, #2c5f6e 50%, #3ea89f 100%); }
+.step-pill-3 { background: linear-gradient(135deg, #1a6e5a 0%, #2dd4bf 100%); }
+.step-pill .step-num { font-size: 1.1rem; }
+.step-pill .step-icon {
+  width: 20px; height: 20px; margin-left: auto;
+}
+.step-card h3 { margin-bottom: 10px; }
+.step-card p { color: var(--text-body); font-size: 0.95rem; line-height: 1.75; }
+
+/* ============ PLATFORM FEATURES ============ */
+.features { background: var(--bg-alt); }
+.features-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.feature-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  transition: all 0.4s;
+}
+.feature-card:hover {
+  background: var(--bg-card-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.feature-card .feat-icon { margin-bottom: 16px; }
+.feature-card h4 { margin-bottom: 10px; }
+.feature-card p { color: var(--text-body); font-size: 0.92rem; line-height: 1.7; }
+
+/* ============ CREDIBILITY / SIC ============ */
+.credibility { background: transparent; }
+.cred-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+}
+.cred-profile {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: var(--radius);
+  padding: 40px;
+}
+.cred-profile h3 { margin-bottom: 6px; }
+.cred-profile .cred-title { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.cred-profile p { color: var(--text-body); font-size: 0.93rem; line-height: 1.75; }
+.sic-benefit-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+  margin-top: 24px;
+}
+.sic-benefit {
+  background: rgba(255,255,255,0.4);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+.sic-benefit h4 { margin-bottom: 6px; font-size: 0.95rem; }
+.sic-benefit p { font-size: 0.88rem; line-height: 1.65; }
+@media (max-width: 768px) {
+  .sic-benefit-grid { grid-template-columns: 1fr; }
+}
+.cred-right h3 { margin-bottom: 12px; }
+.cred-right > p { color: var(--text-body); line-height: 1.8; margin-bottom: 28px; font-size: 1.02rem; }
+.cred-dimensions {
+  display: flex; flex-direction: column; gap: 14px;
+}
+.cred-dim {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  padding: 14px 20px;
+  font-weight: 600; font-size: 0.95rem;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+.cred-dim .dim-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Partner logos */
+.partner-logos {
+  display: flex; flex-wrap: wrap; gap: 24px; margin-top: 28px;
+  align-items: center;
+}
+.partner-logos img {
+  height: 40px; width: auto; max-width: 120px;
+  filter: grayscale(100%) opacity(0.5);
+  transition: all 0.3s;
+  object-fit: contain;
+}
+.partner-logos img:hover { filter: grayscale(0%) opacity(1); }
+.partner-logos .logo-fallback {
+  font-size: 0.8rem; font-weight: 700; color: var(--text-muted);
+  padding: 8px 16px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 8px;
+}
+
+/* ============ ELIGIBILITY ============ */
+.eligibility { background: var(--bg-alt); }
+.elig-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
+}
+.elig-list {
+  display: flex; flex-direction: column; gap: 20px;
+}
+.elig-item {
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.elig-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--blue);
+  flex-shrink: 0; margin-top: 4px;
+}
+.elig-item p { color: var(--text-body); font-size: 1.02rem; line-height: 1.7; }
+.elig-item strong { color: var(--text-dark); }
+.elig-visual {
+  background: #111827; border-radius: var(--radius);
+  padding: 32px; color: #fff; min-height: 340px;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.elig-visual h3 { color: #fff; font-size: 1.3rem; margin-bottom: 16px; }
+.elig-visual p { color: rgba(255,255,255,0.7); font-size: 0.95rem; line-height: 1.7; }
+
+/* ============ TESTIMONIALS (from slide 9) ============ */
+.testimonials { background: transparent; }
+.testimonial-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+}
+.testimonial-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: all 0.4s;
+}
+.testimonial-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.testimonial-scene {
+  height: 180px;
+  background: linear-gradient(180deg, #c5e8f7 0%, #d0e8f0 40%, #ffffff 40%, #ffffff 50%, #8cb86c 50%, #6a9e4a 70%, #3d6b30 100%);
+  position: relative; overflow: hidden;
+}
+.testimonial-cloud {
+  position: absolute; top: 20px;
+  background: #fff; border-radius: 100px;
+  width: 100px; height: 44px;
+}
+.testimonial-cloud::before {
+  content: ''; position: absolute;
+  width: 50px; height: 50px; background: #fff;
+  border-radius: 50%; top: -24px; left: 25px;
+}
+.testimonial-cloud-1 { left: 20%; }
+.testimonial-cloud-2 { left: 50%; width: 80px; height: 36px; top: 30px; }
+.testimonial-body {
+  padding: 24px 24px 28px;
+  background: linear-gradient(180deg, #3d5a30 0%, #1a2e14 100%);
+  color: #fff;
+  min-height: 180px;
+}
+.testimonial-name {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: 0.95rem; margin-bottom: 14px;
+}
+.testimonial-name svg { width: 18px; height: 18px; opacity: 0.7; }
+.testimonial-quote {
+  font-size: 0.9rem; line-height: 1.75; color: rgba(255,255,255,0.85);
+  font-style: italic;
+}
+
+/* ============ LOOKING AHEAD ============ */
+.looking-ahead { background: var(--bg-alt); }
+.ahead-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.ahead-left h2 { margin-bottom: 20px; }
+.ahead-left > p { color: var(--text-body); line-height: 1.85; margin-bottom: 24px; font-size: 1.05rem; }
+.ahead-list {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.ahead-list li {
+  list-style: none; display: flex; align-items: center; gap: 10px;
+  font-size: 0.98rem; color: var(--text-body);
+}
+.ahead-list li svg { flex-shrink: 0; }
+.ahead-focus {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: var(--radius);
+  padding: 48px;
+  text-align: center;
+}
+.ahead-focus .focus-label { font-size: 0.85rem; color: var(--text-secondary); font-weight: 600; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+.ahead-focus p { font-size: 1.6rem; font-weight: 800; color: var(--text-dark); line-height: 1.35; }
+
+/* ============ CTA (marbled dark card from slide 10) ============ */
+/* ============ TWO WAYS TO JOIN ============ */
+.join-pathways { padding: 100px 0; }
+.pathway-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px;
+}
+.pathway-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: var(--radius);
+  padding: 40px 36px;
+  transition: all 0.4s;
+}
+.pathway-card:hover { background: var(--bg-card-hover); box-shadow: var(--shadow-md); }
+.pathway-label {
+  font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--blue); margin-bottom: 14px;
+}
+.pathway-card h3 { margin-bottom: 12px; }
+.pathway-card p { color: var(--text-body); font-size: 0.95rem; line-height: 1.75; }
+.pathway-card .pathway-detail {
+  font-size: 0.82rem; color: var(--text-secondary); line-height: 1.65; margin-top: 12px;
+}
+@media (max-width: 768px) {
+  .pathway-grid { grid-template-columns: 1fr; }
+}
+
+/* ============ DATA & TRUST ============ */
+.data-trust { padding: 80px 0 100px; }
+.trust-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 40px;
+}
+.trust-item {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: var(--radius-sm);
+  padding: 24px 20px;
+  text-align: center;
+}
+.trust-item h4 { font-size: 0.9rem; margin-bottom: 8px; }
+.trust-item p { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6; }
+.trust-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 14px;
+  background: rgba(59,107,245,0.08);
+}
+@media (max-width: 768px) {
+  .trust-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ============ GET STARTED ACCOUNT TYPES ============ */
+.get-started { padding: 100px 0; }
+.acct-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+.acct-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 40px 32px;
+  text-align: center;
+  transition: all 0.4s;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.acct-card:hover {
+  background: var(--bg-card-hover);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  color: inherit;
+}
+.acct-icon {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 1.5rem;
+}
+.acct-icon-investor { background: linear-gradient(135deg, #dbeafe, #e0e7ff); color: var(--blue); }
+.acct-icon-company { background: linear-gradient(135deg, #d1fae5, #ecfdf5); color: var(--green); }
+.acct-icon-professional { background: linear-gradient(135deg, #ede9fe, #e0e7ff); color: var(--purple); }
+.acct-card h3 { margin-bottom: 8px; font-size: 1.2rem; }
+.acct-card p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 20px; }
+.acct-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-weight: 700; font-size: 0.9rem; color: var(--blue);
+}
+.acct-card:hover .acct-cta { gap: 10px; }
+@media (max-width: 768px) {
+  .acct-grid { grid-template-columns: 1fr; max-width: 400px; margin-left: auto; margin-right: auto; }
+}
+
+.cta-section { padding: 100px 0 120px; }
+.cta-card {
+  background: #111827;
+  border-radius: 24px;
+  padding: 72px 56px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+.cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  position: relative;
+  z-index: 1;
+}
+.cta-text {
+  flex: 1;
+  text-align: left;
+  min-width: 280px;
+}
+.cta-phone {
+  flex: 0 0 auto;
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  align-items: flex-end;
+  margin-right: -56px;
+  margin-bottom: -72px;
+}
+.cta-phone img {
+  width: 320px;
+  height: auto;
+  filter: drop-shadow(-20px -10px 40px rgba(59,107,245,0.25));
+  animation: phoneFloat 5s ease-in-out infinite;
+}
+@keyframes phoneFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(16px); }
+}
+@media (max-width: 768px) {
+  .cta-inner { flex-direction: column; text-align: center; }
+  .cta-text { text-align: center; }
+  .cta-phone { margin-right: 0; margin-bottom: -72px; justify-content: center; }
+  .cta-phone img { width: 240px; }
+}
+/* Marbled texture overlay */
+.cta-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse at 70% 20%, rgba(59,107,245,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 30% 80%, rgba(45,212,191,0.1) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(124,91,240,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-marble { display: none; }
+.cta-card h2 { color: #fff; font-size: clamp(2.2rem, 4.5vw, 3.5rem); margin-bottom: 20px; }
+.cta-card p { color: rgba(255,255,255,0.7); font-size: 1.1rem; margin-bottom: 40px; max-width: 500px; }
+.cta-links {
+  display: flex; flex-direction: column; gap: 12px; align-items: center;
+  position: relative; z-index: 1;
+}
+.cta-links a {
+  color: rgba(255,255,255,0.85); font-size: 0.95rem; transition: color 0.3s;
+  display: flex; align-items: center; gap: 8px;
+}
+.cta-links a:hover { color: #fff; }
+.cta-links .cta-label { color: rgba(255,255,255,0.5); font-size: 0.82rem; font-weight: 600; min-width: 140px; text-align: right; }
+.cta-btn-row {
+  display: flex; gap: 16px; justify-content: center; margin-bottom: 36px;
+  position: relative; z-index: 1;
+}
+.btn-white {
+  background: #fff; color: #111827; padding: 14px 34px;
+  border-radius: 100px; font-weight: 700; font-size: 0.95rem;
+  display: inline-flex; align-items: center; gap: 10px;
+  transition: all 0.3s; border: none; cursor: pointer;
+}
+.btn-white:hover { color: #111827; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,255,255,0.25); }
+
+/* ============ FOOTER ============ */
+footer {
+  padding: 40px 0;
+  background: transparent;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+footer .container {
+  display: flex; justify-content: space-between; align-items: center;
+}
+footer p { color: var(--text-muted); font-size: 0.85rem; }
+footer a { color: var(--text-secondary); font-size: 0.85rem; }
+
+/* ============ SCROLL REVEAL ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .what-flex-grid { grid-template-columns: 1fr; }
+  .cred-grid { grid-template-columns: 1fr; }
+  .elig-grid { grid-template-columns: 1fr; }
+  .ahead-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  /* -- Global spacing tightening -- */
+  section { padding: 56px 0; }
+  .container { padding: 0 20px; }
+  .section-header { margin-bottom: 36px; }
+  .section-header p { font-size: 1rem; }
+
+  /* -- Nav -- */
+  .nav-links { display: none; }
+  .nav-links.active {
+    display: flex; flex-direction: column;
+    position: absolute; top: 72px; left: 0; right: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(24px);
+    padding: 24px 20px;
+    gap: 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .mobile-toggle { display: block; }
+
+  /* -- Hero -- */
+  .hero { min-height: auto; padding-top: 90px; padding-bottom: 56px; }
+  h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+  .hero-sub { font-size: 1rem; margin-bottom: 24px; }
+  .hero-tagline { font-size: 0.82rem; margin-bottom: 28px; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn-primary, .hero-actions .btn-secondary { width: 100%; justify-content: center; }
+
+  /* -- Stats -- */
+  .stats-bar { padding: 32px 0; }
+  .stat-item .stat-number { font-size: 1.6rem; }
+  .stat-item .stat-label { font-size: 0.78rem; }
+
+  /* -- Grids to single column -- */
+  .audience-grid, .features-grid, .testimonial-grid { grid-template-columns: 1fr; }
+  .benefits-grid { grid-template-columns: 1fr; }
+  .benefits-row-2 { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr; }
+
+  /* -- Cards padding -- */
+  .audience-card { padding: 28px 24px; }
+  .feature-card { padding: 28px 24px; }
+  .pathway-card { padding: 28px 24px; }
+  .acct-card { padding: 28px 24px; }
+
+  /* -- Benefit numbers -- */
+  .benefit-number { font-size: 2.4rem; }
+
+  /* -- Why Flex -- */
+  .why-flex .section-header h2 { font-size: clamp(1.8rem, 7vw, 2.4rem); }
+
+  /* -- Credential/SIC section -- */
+  .cred-right { padding: 0; }
+
+  /* -- Data & Trust -- */
+  .data-trust { padding: 56px 0; }
+  .trust-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .trust-item { padding: 20px 14px; }
+  .trust-item h4 { font-size: 0.82rem; }
+  .trust-item p { font-size: 0.72rem; }
+
+  /* -- Get Started -- */
+  .get-started { padding: 56px 0; }
+
+  /* -- Pathways -- */
+  .join-pathways { padding: 56px 0; }
+
+  /* -- CTA section -- */
+  .cta-section { padding: 56px 0 72px; }
+  .cta-card { padding: 40px 24px; border-radius: 18px; }
+  .cta-inner { flex-direction: column; text-align: center; gap: 24px; }
+  .cta-text { text-align: center; min-width: 0; }
+  .cta-card h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); margin-bottom: 14px; }
+  .cta-card p { font-size: 0.95rem; margin-bottom: 24px; }
+  .cta-phone { margin-right: 0; margin-bottom: -40px; justify-content: center; }
+  .cta-phone img { width: 200px; }
+  .cta-btn-row { flex-direction: column; align-items: center; gap: 12px; }
+  .cta-btn-row .btn-white { width: 100%; justify-content: center; }
+  .cta-links { gap: 8px; }
+  .cta-links a { font-size: 0.85rem; flex-direction: column; gap: 2px; }
+  .cta-links .cta-label { text-align: center; min-width: 0; font-size: 0.75rem; }
+
+  /* -- Looking Ahead -- */
+  .ahead-focus { padding: 32px 24px; }
+  .ahead-focus p { font-size: 1.2rem; }
+
+  /* -- Testimonials -- */
+  .testimonial-card { padding: 28px 24px; }
+
+  /* -- Footer -- */
+  footer .container { flex-direction: column; gap: 12px; text-align: center; }
+  footer p { font-size: 0.78rem; }
+
+  /* -- Scroll reveal: reduce movement for smaller screens -- */
+  .reveal { transform: translateY(24px); }
+}
+
+/* Extra small screens (iPhone SE, older devices) */
+@media (max-width: 400px) {
+  .container { padding: 0 16px; }
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.5rem; }
+  .hero { padding-top: 84px; padding-bottom: 40px; }
+  .btn-primary, .btn-secondary, .btn-white { padding: 12px 24px; font-size: 0.88rem; }
+  .trust-grid { grid-template-columns: 1fr; }
+  .cta-card { padding: 32px 18px; }
+  .cta-phone img { width: 180px; }
+  .stats-grid { gap: 16px; }
+  .stat-item .stat-number { font-size: 1.4rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Global Background -->
+<div class="bg-global"></div>
+
+<!-- Diagonal Lines (signature deck motif) -->
+<svg class="diagonal-lines" viewBox="0 0 1440 900" preserveAspectRatio="none">
+  <line x1="900" y1="0" x2="400" y2="900"/>
+  <line x1="1100" y1="0" x2="600" y2="900"/>
+</svg>
+
+<!-- ============ NAV ============ -->
+<nav id="nav">
+  <div class="container">
+    <a href="#" class="nav-logo">
+      <img src="https://drive.google.com/thumbnail?id=1AV9E4OZn-bX--Nrgfj76fq8L7dzF39Gk&sz=w400" alt="FLEX International Hub" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <span style="display:none;font-weight:800;font-size:1.3rem;letter-spacing:-0.02em;">FLEX</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#why">Why FLEX</a></li>
+      <li><a href="#what">What is FLEX</a></li>
+      <li><a href="#who">Who It's For</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="https://match.flex.sg/auth/register" class="nav-cta">Join FLEX <span aria-hidden="true">&rarr;</span></a></li>
+    </ul>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">&#9776;</button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h1>A Trusted Global<br><em>Fintech Ecosystem</em></h1>
+        <p class="hero-sub">
+          FLEX connects investors, fintech companies, and Chartered Fintech Professional (CFtP) talent on one credentialed platform — enabling structured visibility and informed engagement across borders.
+        </p>
+        <div class="hero-tagline" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <a href="https://globalfintechinstitute.org/" style="flex-shrink:0;"><img src="gfi-logo.png" alt="Global Fintech Institute" style="height:40px;width:auto;"></a>
+          <span>An initiative by <a href="https://globalfintechinstitute.org/" style="color:var(--text-secondary);"><strong>Global Fintech Institute (GFI)</strong></a>, a Singapore-headquartered non-profit fintech think tank &middot; Underpinned by the <a href="https://www.sid.org.sg/common/Uploaded%20files/Resources/Startup_Investment_Credentials_Framework.pdf" style="color:var(--text-secondary);"><strong>SIC Framework</strong></a></span>
+        </div>
+        <div class="hero-actions">
+          <a href="https://match.flex.sg/auth/register" class="btn-primary">
+            Get Started Free
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#what" class="btn-secondary">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg class="hero-star-accent" viewBox="0 0 200 200" fill="#111827">
+          <path d="M100 0 C105 75, 125 95, 200 100 C125 105, 105 125, 100 200 C95 125, 75 105, 0 100 C75 95, 95 75, 100 0Z"/>
+        </svg>
+        <img class="hero-demo" src="dashboard-hero.png" alt="FLEX Platform — Company Dashboard showing verified profiles, job postings, and ecosystem recommendations">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS BAR ============ -->
+<section class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-number">3-Sided</div>
+        <div class="stat-label">Ecosystem (Investors, Builders, Talent)</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-number">5</div>
+        <div class="stat-label">SIC Credential Dimensions</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-number">6+</div>
+        <div class="stat-label">Global Contributing Institutions</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-4">
+        <div class="stat-number">Global</div>
+        <div class="stat-label">Cross-Border Fintech Coverage</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY FLEX MATTERS NOW ============ -->
+<section class="why-flex" id="why">
+  <div class="container">
+    <div class="why-flex-content reveal">
+      <h2 style="text-align:center;">Why FLEX Matters <span class="holo-pill"></span> Now</h2>
+      <div class="star-divider" style="margin: 28px 0;">
+        <svg viewBox="0 0 40 40" fill="#111827" width="28" height="28">
+          <path d="M20 2 C21.5 15, 25 19, 38 20 C25 21, 21.5 25, 20 38 C18.5 25, 15 21, 2 20 C15 19, 18.5 15, 20 2Z"/>
+        </svg>
+      </div>
+      <p class="lead" style="text-align:center;">The global fintech ecosystem is growing but trust remains fragmented.</p>
+      <p style="text-align:center;max-width:680px;margin:0 auto;">
+        Capital, programmes, and talent still operate in silos, with no shared standard for early-stage credibility, discovery, or collaboration. Investors struggle to identify vetted ventures across borders. Accelerators can't find credentialed talent. Startups lack visibility to the right partners.
+      </p>
+      <p style="text-align:center;max-width:680px;margin:20px auto 0;font-weight:600;color:var(--text-dark);">
+        FLEX was built to solve this — a single, trusted ecosystem where every participant is credentialed, every connection is meaningful, and every match is mandate-aligned.
+      </p>
+      <div style="text-align:center;margin-top:36px;">
+        <a href="https://match.flex.sg/auth/register" class="btn-primary">
+          Join the Ecosystem
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT IS FLEX ============ -->
+<section class="what-flex" id="what">
+  <div class="container">
+    <div class="what-flex-grid">
+      <div class="what-flex-left reveal">
+        <h2>What is FLEX</h2>
+        <p>A <strong>trusted, global fintech ecosystem</strong> designed to enable <strong>structured visibility and informed engagement</strong> — not a generic directory.</p>
+        <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;margin-top:12px;">The FLEX framework emphasises quality signalling, regional readiness, and long-term ecosystem integration, bringing together vetted fintech innovators, institutional capital, and ecosystem partners within a trusted, policy-aligned environment.</p>
+      </div>
+      <div class="pillar-list">
+        <div class="pillar-item reveal reveal-delay-1">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 48 48" fill="#111827" width="36" height="36">
+              <path d="M24 2 C25.5 18, 30 23, 46 24 C30 25, 25.5 30, 24 46 C22.5 30, 18 25, 2 24 C18 23, 22.5 18, 24 2Z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Three-Sided Ecosystem</h3>
+            <p>Connects investors, fintech companies, and Chartered Fintech Professional (CFtP) talent on a single platform.</p>
+          </div>
+        </div>
+        <div class="pillar-item reveal reveal-delay-2">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 48 48" fill="#111827" width="28" height="28">
+              <path d="M24 6 C25 18, 30 23, 42 24 C30 25, 25 30, 24 42 C23 30, 18 25, 6 24 C18 23, 23 18, 24 6Z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Credential-Aware Participation</h3>
+            <p>All participants onboard with verified organisational or professional credentials, ensuring baseline trust and legitimacy.</p>
+          </div>
+        </div>
+        <div class="pillar-item reveal reveal-delay-3">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 48 48" fill="#111827" width="28" height="28">
+              <path d="M24 6 C25 18, 30 23, 42 24 C30 25, 25 30, 24 42 C23 30, 18 25, 6 24 C18 23, 23 18, 24 6Z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Mandate-Based Discovery</h3>
+            <p>Profiles are structured around investment focus, programme mandate, sector, and stage to enable meaningful alignment.</p>
+          </div>
+        </div>
+        <div class="pillar-item reveal reveal-delay-4">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 48 48" fill="#111827" width="28" height="28">
+              <path d="M24 6 C25 18, 30 23, 42 24 C30 25, 25 30, 24 42 C23 30, 18 25, 6 24 C18 23, 23 18, 24 6Z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Institutional Foundation</h3>
+            <p>Built by the <a href="https://globalfintechinstitute.org/" style="color:var(--text-body);">Global Fintech Institute (GFI)</a>, anchoring FLEX in global standards and governance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHO IT'S FOR ============ -->
+<section class="who-for" id="who">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Who It's For</h2>
+      <p>FLEX is designed for organisations and professionals that shape fintech growth.</p>
+    </div>
+    <div class="audience-grid">
+      <div class="audience-card reveal reveal-delay-1">
+        <div class="card-icon">
+          <svg viewBox="0 0 32 32" fill="#111827" width="32" height="32">
+            <path d="M16 2 C16.8 12, 20 15.5, 30 16 C20 16.5, 16.8 20, 16 30 C15.2 20, 12 16.5, 2 16 C12 15.5, 15.2 12, 16 2Z"/>
+          </svg>
+        </div>
+        <h3>Capital &amp; Investment Organisations</h3>
+        <p>Gain access to curated fintech deal flow, regional exposure, and alignment with policy-aware innovation.</p>
+        <p style="font-size:0.8rem;color:var(--text-muted);line-height:1.6;margin-top:12px;">Venture capital funds · Family offices · Investment managers · Wealth managers · Corporate venture units</p>
+        <a href="https://match.flex.sg/auth/register" style="display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:700;font-size:0.9rem;">Register as Investor <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="audience-card reveal reveal-delay-2">
+        <div class="card-icon">
+          <svg viewBox="0 0 32 32" fill="#111827" width="24" height="24">
+            <path d="M16 4 C16.8 12, 20 15.5, 28 16 C20 16.5, 16.8 20, 16 28 C15.2 20, 12 16.5, 4 16 C12 15.5, 15.2 12, 16 4Z"/>
+          </svg>
+        </div>
+        <h3>Ecosystem Organisations</h3>
+        <p>Benefit from access to industry mentors, opportunities for curriculum collaboration, and enhanced cross-market visibility.</p>
+        <p style="font-size:0.8rem;color:var(--text-muted);line-height:1.6;margin-top:12px;">Accelerators · Incubators · Industry platforms · Support organisations · Innovation hubs</p>
+        <a href="https://match.flex.sg/auth/register" style="display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:700;font-size:0.9rem;">Register as Company <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="audience-card reveal reveal-delay-3">
+        <div class="card-icon">
+          <svg viewBox="0 0 32 32" fill="#111827" width="20" height="20">
+            <rect x="8" y="8" width="16" height="16" rx="3"/>
+          </svg>
+        </div>
+        <h3>Operating Companies &amp; CFtP Talent</h3>
+        <p>Achieve exposure to capital partners, institutional networks, and GFI's global community. Let your credentials do the talking.</p>
+        <p style="font-size:0.8rem;color:var(--text-muted);line-height:1.6;margin-top:12px;">Fintech startups · Financial services companies · Technology providers · Firms seeking capital or partnerships · Chartered Fintech Professionals (CFtP)</p>
+        <a href="https://match.flex.sg/auth/register" style="display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:700;font-size:0.9rem;">Register as Professional <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY PARTNERS JOIN ============ -->
+<section class="why-join" id="benefits">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Why Partners Join FLEX</h2>
+      <p>FLEX brings credible partners into one trusted fintech ecosystem, enabling aligned discovery, collaboration, and long-term ecosystem value.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-number">01</div>
+        <h3>Credible Ecosystem Visibility</h3>
+        <p>Be discoverable within a curated network of vetted fintech ventures, investors, and certified professionals.</p>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-number">02</div>
+        <h3>Mandate-Aligned Discovery</h3>
+        <p>Engage with organisations and opportunities matched to your investment focus, programme mandate, or sector priorities.</p>
+      </div>
+      <div class="benefit-card reveal reveal-delay-3">
+        <div class="benefit-number">03</div>
+        <h3>Access to Certified Talent</h3>
+        <p>Connect with professionals holding recognised fintech credentials, including GFI certifications.</p>
+      </div>
+    </div>
+    <div class="benefits-row-2">
+      <div class="benefit-card reveal reveal-delay-4">
+        <div class="benefit-number">04</div>
+        <h3>Institutional Trust &amp; Governance</h3>
+        <p>Participation anchored in GFI's standards, with support from globally recognised institutions and frameworks.</p>
+      </div>
+      <div class="benefit-card reveal reveal-delay-5">
+        <div class="benefit-number">05</div>
+        <h3>Early Ecosystem Participation</h3>
+        <p>Shape and grow alongside a global fintech ecosystem as FLEX evolves into deeper credentialing and standards-led infrastructure.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px;" class="reveal">
+      <a href="https://match.flex.sg/auth/register" class="btn-primary">
+        Start Your Application
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="how-works" id="how">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Partner Onboarding</h2>
+      <p>How It Works in 3 Steps</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal reveal-delay-1">
+        <div class="step-pill step-pill-1">
+          <span class="step-num">01</span>
+          <svg class="step-icon" viewBox="0 0 20 20" fill="#fff" width="16" height="16">
+            <path d="M10 2 C10.5 8, 12 9.5, 18 10 C12 10.5, 10.5 12, 10 18 C9.5 12, 8 10.5, 2 10 C8 9.5, 9.5 8, 10 2Z"/>
+          </svg>
+        </div>
+        <h3>Submit Organisational Profile</h3>
+        <p>Provide key details on your organisation, mandate, and areas of focus to support alignment and discovery within the FLEX ecosystem.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-2">
+        <div class="step-pill step-pill-2">
+          <span class="step-num">02</span>
+          <svg class="step-icon" viewBox="0 0 20 20" fill="#fff" width="16" height="16">
+            <path d="M10 2 C10.5 8, 12 9.5, 18 10 C12 10.5, 10.5 12, 10 18 C9.5 12, 8 10.5, 2 10 C8 9.5, 9.5 8, 10 2Z"/>
+          </svg>
+        </div>
+        <h3>Verification &amp; Review</h3>
+        <p>Submitted information is reviewed to ensure legitimacy, clarity of mandate, and alignment with FLEX participation standards.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-3">
+        <div class="step-pill step-pill-3">
+          <span class="step-num">03</span>
+          <svg class="step-icon" viewBox="0 0 20 20" fill="#fff" width="14" height="14">
+            <rect x="4" y="4" width="12" height="12" rx="2"/>
+          </svg>
+        </div>
+        <h3>Access the FLEX Ecosystem</h3>
+        <p>Approved partners gain visibility on the platform and can begin engaging with vetted fintech ventures and certified talent.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px;" class="reveal">
+      <p style="color:var(--text-secondary);font-size:0.95rem;margin-bottom:16px;">Ready to get started? The process takes less than 10 minutes.</p>
+      <a href="https://match.flex.sg/auth/register" class="btn-primary">
+        Begin Onboarding
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLATFORM FEATURES ============ -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Platform Features</h2>
+      <p>Tools designed for credible connection and ecosystem growth.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feat-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#111827" stroke-width="2" width="32" height="32"><circle cx="16" cy="16" r="12"/><path d="M16 10v12M10 16h12"/></svg>
+        </div>
+        <h4>Verified Company Profiles</h4>
+        <p>Organisations onboard with verified credentials, registration details, and mandate classification.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feat-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#111827" stroke-width="2" width="32" height="32"><rect x="6" y="6" width="20" height="20" rx="4"/><path d="M12 16h8M16 12v8"/></svg>
+        </div>
+        <h4>Mandate-Based Matching</h4>
+        <p>AI-informed recommendations based on investment thesis, sector focus, stage, and geography.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feat-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#111827" stroke-width="2" width="32" height="32"><path d="M8 24V14M16 24V8M24 24V18"/></svg>
+        </div>
+        <h4>Talent Discovery</h4>
+        <p>Find certified fintech professionals with verified skills, credentials, and career profiles.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feat-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#111827" stroke-width="2" width="32" height="32"><path d="M6 16c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10-10 10"/><path d="M16 10v6l4 4"/></svg>
+        </div>
+        <h4>Job Board</h4>
+        <p>Post and discover roles across the fintech ecosystem with credential-aware filtering.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feat-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#111827" stroke-width="2" width="32" height="32"><path d="M16 6l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
+        </div>
+        <h4>Ecosystem Recommendations</h4>
+        <p>Curated suggestions surfacing potential partners, co-investors, and collaborators.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feat-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#111827" stroke-width="2" width="32" height="32"><rect x="4" y="8" width="24" height="16" rx="3"/><path d="M4 12l12 7 12-7"/></svg>
+        </div>
+        <h4>Engagement Analytics</h4>
+        <p>Dashboard insights on profile views, match quality, and ecosystem engagement trends.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px;" class="reveal">
+      <a href="https://flex.sg/" class="btn-secondary" style="margin-right:12px;">Explore the Platform</a>
+      <a href="https://match.flex.sg/auth/register" class="btn-primary">
+        Become a Partner
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREDIBILITY / SIC ============ -->
+<section class="credibility" id="credibility">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Built on the SIC Framework</h2>
+      <p>FLEX is underpinned by the <a href="https://www.sid.org.sg/common/Uploaded%20files/Resources/Startup_Investment_Credentials_Framework.pdf" style="color:var(--text-body);"><strong>Startup Investment Credentials (SIC) Framework</strong></a> — a multi-dimensional credentialing standard developed through cross-border collaboration between leading fintech institutions, regulators, and academic experts.</p>
+    </div>
+    <div style="background:var(--bg-card);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.5);border-radius:var(--radius);padding:32px 36px;margin-bottom:48px;" class="reveal">
+      <p style="font-size:1.05rem;color:var(--text-body);line-height:1.85;margin:0;"><strong style="color:var(--text-dark);">Why this matters:</strong> Traditional due diligence for early-stage fintech is costly, inconsistent, and not scalable across borders. The SIC Framework introduces a standardised credentialing methodology that enables investors, accelerators, and ecosystem partners to evaluate ventures and talent through a common, trusted lens — making the entire ecosystem more efficient, inclusive, and investable.</p>
+    </div>
+    <!-- SIC Dimensions -->
+    <div class="cred-grid">
+      <div class="reveal">
+        <h3>Five Credential Dimensions</h3>
+        <p style="color:var(--text-body);line-height:1.85;margin-bottom:20px;">The <a href="https://www.sid.org.sg/common/Uploaded%20files/Resources/Startup_Investment_Credentials_Framework.pdf" style="color:var(--text-body);text-decoration:underline;">SIC whitepaper</a> establishes five key credential dimensions that form the trust infrastructure of the FLEX ecosystem. Each dimension is assessed using standardised criteria developed with input from global fintech leaders:</p>
+        <div class="cred-dimensions">
+          <div class="cred-dim"><span class="dim-dot" style="background:#3B6BF5"></span> Governance &amp; Entity Legitimacy</div>
+          <div class="cred-dim"><span class="dim-dot" style="background:#34C78E"></span> Financial &amp; Business Viability</div>
+          <div class="cred-dim"><span class="dim-dot" style="background:#7C5BF0"></span> Product &amp; Technology Maturity</div>
+          <div class="cred-dim"><span class="dim-dot" style="background:#2DD4BF"></span> Team &amp; Human Capital</div>
+          <div class="cred-dim"><span class="dim-dot" style="background:#F59E0B"></span> Market &amp; Ecosystem Fit</div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <h3>What This Means for You</h3>
+        <p style="color:var(--text-body);line-height:1.85;margin-bottom:20px;">The SIC Framework isn't just theory — it directly shapes how FLEX works for every participant:</p>
+        <div class="sic-benefit-grid">
+          <div class="sic-benefit">
+            <h4>For Investors</h4>
+            <p>Pre-screened ventures with standardised credentialing reduce due diligence costs and surface higher-quality deal flow.</p>
+          </div>
+          <div class="sic-benefit">
+            <h4>For Accelerators</h4>
+            <p>Credential-aware discovery means you engage startups and talent that match your programme mandate from day one.</p>
+          </div>
+          <div class="sic-benefit">
+            <h4>For Startups</h4>
+            <p>A verified SIC-aligned profile gives you credibility signals that help you stand out to the right investors and partners globally.</p>
+          </div>
+          <div class="sic-benefit">
+            <h4>For Talent</h4>
+            <p>Certified fintech credentials are recognised within the ecosystem, connecting you with organisations that value verified expertise.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contributing Organisations -->
+    <div style="margin-top:56px;" class="reveal">
+      <h3 style="text-align:center;margin-bottom:8px;">Developed with Global Expertise</h3>
+      <p style="text-align:center;font-size:0.95rem;color:var(--text-secondary);margin-bottom:24px;max-width:600px;margin-left:auto;margin-right:auto;">The <a href="https://www.sid.org.sg/common/Uploaded%20files/Resources/Startup_Investment_Credentials_Framework.pdf" style="color:var(--text-secondary);text-decoration:underline;">SIC whitepaper</a> was shaped by contributions from leading institutions across Asia-Pacific, Australia, Africa, and beyond:</p>
+      <div class="partner-logos" style="justify-content:center;">
+        <img src="https://img.logo.dev/sid.org.sg?token=pk_a8TnGKRiRGOFJ13EhdXaBQ&size=120&format=png" alt="SID" onerror="this.outerHTML='<span class=\'logo-fallback\'>SID</span>'">
+        <img src="https://img.logo.dev/dlai.sg?token=pk_a8TnGKRiRGOFJ13EhdXaBQ&size=120&format=png" alt="DLAI" onerror="this.outerHTML='<span class=\'logo-fallback\'>DLAI</span>'">
+        <img src="https://img.logo.dev/fintechaustralia.org.au?token=pk_a8TnGKRiRGOFJ13EhdXaBQ&size=120&format=png" alt="Fintech Australia" onerror="this.outerHTML='<span class=\'logo-fallback\'>Fintech Australia</span>'">
+        <img src="https://img.logo.dev/globalfintechinstitute.org?token=pk_a8TnGKRiRGOFJ13EhdXaBQ&size=120&format=png" alt="GIFT" onerror="this.outerHTML='<span class=\'logo-fallback\'>GIFT</span>'">
+        <img src="https://img.logo.dev/africanfintechnetwork.com?token=pk_a8TnGKRiRGOFJ13EhdXaBQ&size=120&format=png" alt="African Fintech Network" onerror="this.outerHTML='<span class=\'logo-fallback\'>AFN</span>'">
+        <img src="https://img.logo.dev/vba.org.vn?token=pk_a8TnGKRiRGOFJ13EhdXaBQ&size=120&format=png" alt="Vietnam Blockchain Association" onerror="this.outerHTML='<span class=\'logo-fallback\'>VBA</span>'">
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;" class="reveal">
+      <a href="https://match.flex.sg/auth/register" class="btn-primary">
+        Join a Credentialed Ecosystem
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ELIGIBILITY ============ -->
+<section class="eligibility" id="eligibility">
+  <div class="container">
+    <div class="elig-grid">
+      <div class="reveal">
+        <h2>Partner Eligibility</h2>
+        <p style="color:var(--text-body);margin-bottom:36px;font-size:1.05rem;line-height:1.85;">Organisations eligible to join FLEX Platform should:</p>
+        <div class="elig-list">
+          <div class="elig-item">
+            <div class="elig-dot"></div>
+            <p>Operate within <strong>fintech, digital assets, financial services, or tech</strong></p>
+          </div>
+          <div class="elig-item">
+            <div class="elig-dot"></div>
+            <p>Have a <strong>clear mandate</strong> (investment, acceleration, ecosystem development)</p>
+          </div>
+          <div class="elig-item">
+            <div class="elig-dot"></div>
+            <p>Be a <strong>legally registered entity</strong> with verifiable details</p>
+          </div>
+          <div class="elig-item">
+            <div class="elig-dot"></div>
+            <p>Commit to <strong>responsible participation</strong> and professional standards</p>
+          </div>
+        </div>
+      </div>
+      <div class="elig-visual reveal reveal-delay-2">
+        <div style="position:absolute;top:16px;right:16px;">
+          <img src="https://drive.google.com/thumbnail?id=1AV9E4OZn-bX--Nrgfj76fq8L7dzF39Gk&sz=w200" alt="FLEX" style="height:28px;width:auto;filter:brightness(10);" onerror="this.style.display='none'">
+        </div>
+        <h3>FLEX Partner Onboarding Pre-Launch Listing</h3>
+        <p>Join the pre-launch network and be among the first partners to shape the FLEX ecosystem. Early partners receive priority visibility and access to founding member benefits.</p>
+        <a href="https://match.flex.sg/auth/register" class="btn-white" style="margin-top:24px;display:inline-flex;font-size:0.88rem;padding:10px 24px;">
+          Apply Now
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>What Our Partners Say</h2>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-scene">
+          <div class="testimonial-cloud testimonial-cloud-1"></div>
+          <div class="testimonial-cloud testimonial-cloud-2"></div>
+        </div>
+        <div class="testimonial-body">
+          <div class="testimonial-name">
+            <svg viewBox="0 0 20 20" fill="rgba(255,255,255,0.6)"><path d="M10 2 C10.4 7, 13 9.6, 18 10 C13 10.4, 10.4 13, 10 18 C9.6 13, 7 10.4, 2 10 C7 9.6, 9.6 7, 10 2Z"/></svg>
+            Chiaki Sato
+          </div>
+          <p class="testimonial-quote">"FLEX provides a credible, structured environment for discovering qualified fintech ventures. The credential-aware approach makes due diligence more efficient and trustworthy."</p>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-scene">
+          <div class="testimonial-cloud testimonial-cloud-1"></div>
+          <div class="testimonial-cloud testimonial-cloud-2"></div>
+        </div>
+        <div class="testimonial-body">
+          <div class="testimonial-name">
+            <svg viewBox="0 0 20 20" fill="rgba(255,255,255,0.6)"><path d="M10 2 C10.4 7, 13 9.6, 18 10 C13 10.4, 10.4 13, 10 18 C9.6 13, 7 10.4, 2 10 C7 9.6, 9.6 7, 10 2Z"/></svg>
+            Morgan Maxwell
+          </div>
+          <p class="testimonial-quote">"Being part of the FLEX ecosystem means connecting with the right partners at the right stage. The mandate-based matching is a game-changer for accelerator programmes."</p>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="testimonial-scene">
+          <div class="testimonial-cloud testimonial-cloud-1"></div>
+          <div class="testimonial-cloud testimonial-cloud-2"></div>
+        </div>
+        <div class="testimonial-body">
+          <div class="testimonial-name">
+            <svg viewBox="0 0 20 20" fill="rgba(255,255,255,0.6)"><path d="M10 2 C10.4 7, 13 9.6, 18 10 C13 10.4, 10.4 13, 10 18 C9.6 13, 7 10.4, 2 10 C7 9.6, 9.6 7, 10 2Z"/></svg>
+            Howard Ong
+          </div>
+          <p class="testimonial-quote">"As a certified fintech professional, FLEX gives me access to a curated ecosystem of opportunities. The platform bridges the gap between talent and the organisations that need them."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOOKING AHEAD ============ -->
+<section class="looking-ahead" id="ahead">
+  <div class="container">
+    <div class="ahead-grid">
+      <div class="ahead-left reveal">
+        <h2>Looking Ahead</h2>
+        <p>FLEX is the foundation. Over time, the platform will evolve to support:</p>
+        <ul class="ahead-list">
+          <li>
+            <svg viewBox="0 0 20 20" fill="#111827" width="14" height="14"><path d="M10 2 C10.4 7, 13 9.6, 18 10 C13 10.4, 10.4 13, 10 18 C9.6 13, 7 10.4, 2 10 C7 9.6, 9.6 7, 10 2Z"/></svg>
+            Deeper credentialing and ecosystem signals
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" fill="#111827" width="14" height="14"><path d="M10 2 C10.4 7, 13 9.6, 18 10 C13 10.4, 10.4 13, 10 18 C9.6 13, 7 10.4, 2 10 C7 9.6, 9.6 7, 10 2Z"/></svg>
+            Data-driven discovery and matching
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" fill="#111827" width="14" height="14"><path d="M10 2 C10.4 7, 13 9.6, 18 10 C13 10.4, 10.4 13, 10 18 C9.6 13, 7 10.4, 2 10 C7 9.6, 9.6 7, 10 2Z"/></svg>
+            Global standards for fintech participation
+          </li>
+        </ul>
+      </div>
+      <div class="ahead-focus reveal reveal-delay-2">
+        <div class="focus-label">Our focus today</div>
+        <p>Building a trusted network of credible partners.</p>
+        <div style="margin-top: 24px;">
+          <svg viewBox="0 0 60 60" fill="#111827" width="48" height="48" style="opacity:0.15;">
+            <path d="M30 0 C32 22, 38 28, 60 30 C38 32, 32 38, 30 60 C28 38, 22 32, 0 30 C22 28, 28 22, 30 0Z"/>
+          </svg>
+        </div>
+        <div style="margin-top:28px;">
+          <a href="https://match.flex.sg/auth/register" class="btn-primary" style="font-size:0.9rem;padding:12px 28px;">
+            Be a Founding Partner
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GET STARTED ============ -->
+<section class="get-started" id="get-started">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Get Started on FLEX</h2>
+      <p>Choose your account type and join the ecosystem in minutes.</p>
+    </div>
+    <div class="acct-grid">
+      <a href="https://match.flex.sg/auth/register" class="acct-card reveal reveal-delay-1">
+        <div class="acct-icon acct-icon-investor">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
+        </div>
+        <h3>Investor</h3>
+        <p>Seeking investment opportunities in fintech startups. Discover pre-vetted ventures matched to your thesis.</p>
+        <span class="acct-cta">Create Investor Account <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+      <a href="https://match.flex.sg/auth/register" class="acct-card reveal reveal-delay-2">
+        <div class="acct-icon acct-icon-company">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h18"/></svg>
+        </div>
+        <h3>Company</h3>
+        <p>Looking to hire talent and connect with investors. Build your pipeline with credentialed startups and professionals.</p>
+        <span class="acct-cta">Create Company Account <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+      <a href="https://match.flex.sg/auth/register" class="acct-card reveal reveal-delay-3">
+        <div class="acct-icon acct-icon-professional">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3>Professional (CFtP)</h3>
+        <p>Certified Fintech Professional seeking career opportunities. Let your credentials speak and get discovered globally.</p>
+        <span class="acct-cta">Create Professional Account <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+    <p style="text-align:center;margin-top:28px;color:var(--text-secondary);font-size:0.9rem;" class="reveal">Already have an account? <a href="https://match.flex.sg/auth/login" style="font-weight:700;">Sign in</a></p>
+  </div>
+</section>
+
+<!-- ============ TWO WAYS TO JOIN ============ -->
+<section class="join-pathways" id="pathways">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Submission Pathways</h2>
+      <p>Two distinct options depending on whether you are registering a single organisation or multiple entities.</p>
+    </div>
+    <div class="pathway-grid">
+      <div class="pathway-card reveal reveal-delay-1">
+        <div class="pathway-label">Individual Submission</div>
+        <h3>Register Directly on FLEX</h3>
+        <p>For organisations submitting a single profile, register directly using our online registration system. Complete the form with your organisation's details and submit for review by the GFI operations team.</p>
+        <p class="pathway-detail">The process takes less than 10 minutes. Profiles are reviewed and approved by the GFI team.</p>
+        <a href="https://match.flex.sg/auth/register" class="btn-primary" style="margin-top:24px;font-size:0.88rem;padding:12px 28px;">
+          Register on FLEX
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="pathway-card reveal reveal-delay-2">
+        <div class="pathway-label">Group Submission (Multiple Organisations)</div>
+        <h3>Batch Onboarding via Excel</h3>
+        <p>For funds, accelerators, and organisations submitting multiple companies, download the Excel template, complete the details for each entity, and send the completed file to the partnerships team.</p>
+        <p class="pathway-detail">Ideal for portfolio companies, accelerator cohorts, or ecosystem networks. For Singapore-registered companies, a UEN is required.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+          <a href="FLEX-Batch-Onboarding-Template.xlsx" download class="btn-primary" style="font-size:0.88rem;padding:12px 28px;">
+            Download Template
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          </a>
+          <a href="mailto:partnerships@globalfintechinstitute.org" class="btn-secondary" style="font-size:0.88rem;padding:12px 28px;">Email Template</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATA & TRUST ============ -->
+<section class="data-trust">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center;">
+      <h3 style="font-size:1.4rem;">Data &amp; Trust Commitments</h3>
+      <p style="font-size:0.9rem;color:var(--text-secondary);max-width:560px;margin:8px auto 0;">How we handle your information on the FLEX platform.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-item reveal reveal-delay-1">
+        <div class="trust-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-5"/></svg>
+        </div>
+        <h4>Platform Display Only</h4>
+        <p>Information submitted is used exclusively for display on the FLEX platform and to support matching functionality.</p>
+      </div>
+      <div class="trust-item reveal reveal-delay-2">
+        <div class="trust-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M12 3a4 4 0 0 0-4 4v4h8V7a4 4 0 0 0-4-4z"/></svg>
+        </div>
+        <h4>Internal Retention</h4>
+        <p>Registration numbers and contact details are retained internally for verification — not publicly displayed. This is not a KYC process.</p>
+      </div>
+      <div class="trust-item reveal reveal-delay-3">
+        <div class="trust-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h4>Data Protection</h4>
+        <p>Organisational data is not sold, shared with third parties, or used beyond platform operations and institutional communications.</p>
+      </div>
+      <div class="trust-item reveal reveal-delay-4">
+        <div class="trust-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h4>Profile Management</h4>
+        <p>Profiles are managed centrally by GFI unless direct access is specifically requested by the organisation at a later stage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta-section" id="join">
+  <div class="container">
+    <div class="cta-card reveal">
+      <div class="cta-marble"></div>
+      <div class="cta-inner">
+        <div class="cta-text">
+          <div style="margin-bottom:24px;">
+            <img src="https://drive.google.com/thumbnail?id=1AV9E4OZn-bX--Nrgfj76fq8L7dzF39Gk&sz=w400" alt="FLEX" style="height:48px;width:auto;filter:brightness(10);" onerror="this.style.display='none'">
+          </div>
+          <h2>Collaborate,<br>Match, Talent</h2>
+          <p>Join the trusted global fintech ecosystem. Shape the future of credible discovery and connection.</p>
+          <div class="cta-btn-row" style="justify-content:flex-start;">
+            <a href="https://match.flex.sg/auth/register" class="btn-white">
+              Become a Partner
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="https://flex.sg/" class="btn-secondary" style="border-color:rgba(255,255,255,0.2);color:#fff;background:rgba(255,255,255,0.08);">Learn More</a>
+          </div>
+          <div class="cta-links" style="align-items:flex-start;">
+            <a href="https://flex.sg/"><span class="cta-label">Learn more</span> flex.sg</a>
+            <a href="https://match.flex.sg/auth/register"><span class="cta-label">Sign up</span> match.flex.sg</a>
+            <a href="https://match.flex.sg/auth/login"><span class="cta-label">Sign in</span> match.flex.sg/auth/login</a>
+            <a href="mailto:partnerships@globalfintechinstitute.org"><span class="cta-label">Contact</span> partnerships@globalfintechinstitute.org</a>
+          </div>
+        </div>
+        <div class="cta-phone">
+          <img src="phone-cta-clean.png" alt="FLEX Partner Onboarding on mobile">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <a href="https://globalfintechinstitute.org/"><img src="gfi-logo.png" alt="Global Fintech Institute" style="height:32px;width:auto;opacity:0.6;transition:opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'"></a>
+      <p>&copy; 2026 FLEX International Hub. An initiative by <a href="https://globalfintechinstitute.org/" style="color:var(--text-secondary);">Global Fintech Institute (GFI)</a>.</p>
+    </div>
+    <a href="https://flex.sg/">flex.sg</a>
+  </div>
+</footer>
+
+<!-- ============ JAVASCRIPT ============ -->
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Mobile toggle
+const mobileToggle = document.getElementById('mobileToggle');
+const navLinks = document.getElementById('navLinks');
+mobileToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+  mobileToggle.innerHTML = navLinks.classList.contains('active') ? '&#10005;' : '&#9776;';
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('active');
+  mobileToggle.innerHTML = '&#9776;';
+}));
+
+// Scroll reveal with IntersectionObserver
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Parallax on hero star
+const heroStar = document.querySelector('.hero-star-main');
+if (heroStar && window.innerWidth > 1024) {
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    heroStar.style.transform = `scale(${1 + scrolled * 0.0002}) rotate(${scrolled * 0.02}deg)`;
+  });
+}
+
+// Smooth anchor scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
